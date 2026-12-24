@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, JP</title>
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans for Dramatic Hierarchy -->
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&display=swap" rel="stylesheet">
+   
+<!-- Link your traditional CSS file -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="snow-layer" aria-hidden="true">
+        </div>
+    <div class="card-wrapper">
+            <div class="topbar">
+    <div class="brand-pill">
+        <img src="image/suwebatu christmas logo.png" alt="Suwebatu" class="brand-logo">
+    </div>
+        </div>
+    <div class="bg-photo-layer" aria-hidden="true">
+    <img src="image/pauljohn.png" alt="" class="jp-photo bg-photo--jp">
+</div>   
+<header class="site-header">
+    <span class="tagline">25th of December is all about you, Boss </span>
+    <h1>Happy birthday to you, Sir</h1>
+    <p class="subtitle">Kindly pick a card below to open a personal birthday wish from each member of the team.</p>
+    <div class="progress-row">
+        <div class="progress">
+            <span id="progress-count" class="progress-count">0 of 14 wishes opened</span>
+            <span class="progress-bar"><span id="progress-fill" class="progress-fill"></span></span>
+        </div>
+        <button id="shuffle-btn" class="shuffle-btn" type="button">↻ Shuffle again</button>
+    </div>
+</header>
+    
+        <!-- Gift Cards Container -->
+        <main>
+            <div id="gift-grid" class="gift-grid">
+                <!-- JavaScript will fill this up -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Pop-up Modal -->
+    <div id="message-popup" class="popup hidden">
+        <div class="popup-content">
+            <span id="close-btn" class="close-btn">×</span>
+            <div class="popup-photo-col">
+                <img id="popup-photo" class="popup-photo" src="" alt="">
+            </div>
+            <div class="popup-text-col">
+                <span class="popup-label">From</span>
+                <h2 id="popup-sender"></h2>
+                <div class="message-box">
+                    <p id="popup-text"></p>
+                </div>
+                <div class="popup-nav">
+                    <button id="prev-btn" class="nav-btn">«</button>
+                    <button id="next-btn" class="nav-btn">»</button>
+                </div>
+                <span class="popup-hint"><span class="hint-keys">Tip: use « » keys to move, Esc to close</span><span class="hint-touch">Tip: swipe left or right for the next wish</span></span>
+            </div>
+        </div>
+    </div>
+    <!-- Finale: shown once every wish has been opened -->
+    <div id="finale" class="finale hidden">
+        <div class="finale-content">
+            <span class="finale-label">Every wish opened</span>
+            <h2 class="finale-title">Happy Birthday, Sir!</h2>
+            <p class="finale-text">With love and gratitude from all of us.</p>
+            <div id="finale-photos" class="finale-photos"></div>
+            <button id="finale-close" class="finale-btn" type="button">Read the wishes again</button>
+<footer class="site-footer">
+    <p class="christmas-note">Merry Christmas, Sir. Wishing you warmth, peace, and blessings this season. <br>Happy New Year in Advance.<br><i><span style="font-size: 10px" ; ><br>Project by Olamide with Wisdom's support<br></span></i> </p>
+</footer>
+        </div>
+    </div>
+
+    <!-- Link your JavaScript file -->
+    <script src="data.js"></script>
+    <script src="index.js"></script>
+</body>
+</html>
