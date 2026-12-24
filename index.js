@@ -1,3 +1,14 @@
+const birthdaySong = document.getElementById("song-birthday");
+const christmasSong = document.getElementById("song-christmas");
+
+function switchSong(songToPlay, songToStop) {
+    if (!songToPlay || !songToStop) return;
+    songToStop.pause();
+    songToStop.currentTime = 0;
+    songToPlay.play().catch(() => {});
+}
+
+
 // 1. Grab DOM elements (messages live in data.js)
 const giftGrid = document.getElementById("gift-grid");
 const popup = document.getElementById("message-popup");
@@ -227,6 +238,9 @@ function unwrapGift(index) {
         openGift(index);
         return;
     }
+    if (birthdaySong && christmasSong && birthdaySong.paused && christmasSong.paused) {
+        switchSong(birthdaySong, christmasSong);
+    }
     if (card.classList.contains("unwrapping")) return;
     card.classList.add("unwrapping");
 
@@ -365,13 +379,14 @@ function showFinale() {
             burstConfetti(w * 0.5, h * 0.25, 90);
         }, delay);
     });
+    switchSong(christmasSong, birthdaySong);
 }
 
 function hideFinale() {
     finale.classList.add("hidden");
     document.body.classList.remove("popup-open");
+    switchSong(birthdaySong, christmasSong);
 }
-
 finaleCloseBtn.addEventListener("click", hideFinale);
 
 // 9. Confetti (a small canvas, no libraries)
